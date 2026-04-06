@@ -36,13 +36,7 @@ def main():
     if len(sys.argv) < 2:
         print("Usage: python src/main.py data/example.in")
         return
-
     values, A, B = parse_input(sys.argv[1])
-
-    print("Alphabet:", values)
-    print("A:", A)
-    print("B:", B)
-
     # build table
     n, m = len(A), len(B)
     dp = [[0] * (m + 1) for _ in range(n + 1)]
@@ -53,8 +47,6 @@ def main():
                 dp[i][j] = dp[i-1][j-1] + values.get(A[i-1], 0)
             else:
                 dp[i][j] = max(dp[i-1][j], dp[i][j-1])
-
-    print("Max val", dp[n][m])
     subseq = reconstruct(dp, A, B, values)
     print(dp[n][m])
     print(subseq)
