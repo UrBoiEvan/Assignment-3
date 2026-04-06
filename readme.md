@@ -11,10 +11,38 @@ with the highest total value.
 - `data/` — input files
 
 ## Run
-python src/main.py < data/example.in
+python src/main.py data/example.in
 
 ## Assumptions
 Input data must already be valid
 
 ## Written Questions
-*(to be completed)*
+
+Question 2
+Let dp[i][j] = highest value common subsequence of A[0..i-1] and B[0..j-1]
+
+Base Cases:
+dp[0][j] = 0 for all j
+dp[i][0] = 0 for all i
+
+Recurrence:
+if A[i-1] == B[j-1]:
+	  dp[i][j] = dp[i-1][j-1] + value(A[i-1])
+  else:
+    dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+
+For any two prefixes A[1..i] and B[1..j], if the final characters match then the
+optimal value must include that match plus the optimal value of the previous 
+prefixes dp[i-1][j-1]. If there is no match, the optimal subsequence must be
+within A[1..i-1],B[1..j], or A[1..i], B[1..j-1]. Taking the maximum at each subproblem
+guarantees the maximum value is stored in dp[n][m]
+
+Question 3
+for i from 0 to len(A):
+    for j from 0 to len(B):
+        if i == 0 or j == 0:
+            dp[i][j] = 0
+        elif A[i-1] == B[j-1]:
+            dp[i][j] = dp[i-1][j-1] + value(A[i-1])
+        else:
+            dp[i][j] = max(dp[i-1][j], dp[i][j-1])
